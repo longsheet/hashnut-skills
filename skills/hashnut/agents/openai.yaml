@@ -1,0 +1,4 @@
+interface:
+  display_name: "HashNut"
+  short_description: "Accept USDT and USDC with HashNut"
+  default_prompt: "Help me accept USDT and USDC with HashNut."
