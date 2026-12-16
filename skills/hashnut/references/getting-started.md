@@ -12,7 +12,11 @@ Accept USDT and USDC straight into wallets you control. HashNut hosts the checko
 1. **Add receiving addresses.** Paste wallet addresses you control. Buyers pay to these addresses directly.
 2. **Create a payment.** Share a [payment link](https://business.hashnut.com/docs/payment-links), or have your backend create an [API order](https://business.hashnut.com/docs/api-orders) for each purchase.
 3. **The buyer pays on the hosted checkout.** They pay from a browser or mobile wallet, or scan a QR code / copy the address to pay from any wallet or exchange.
-4. **HashNut confirms the payment.** Once the transfer is final on the network the order becomes `paid`, a signed [webhook](https://business.hashnut.com/docs/webhooks) is sent to your server, and the buyer sees a confirmation page or returns to your site.
+4. **HashNut confirms the payment.** Once the transfer is final on the network:
+
+   - The order becomes `paid`.
+   - A signed [webhook](https://business.hashnut.com/docs/webhooks) is sent to your server.
+   - The buyer sees a confirmation page or returns to your site.
 
 ### Ways to integrate
 
@@ -53,8 +57,19 @@ URL: https://business.hashnut.com/docs/quickstart
 
 Take a test payment in Sandbox in about 10 minutes. You need a wallet that can switch to a testnet (for example MetaMask, Phantom or TronLink).
 
-1. **Add a Sandbox receiving address.** Sign in at [business.hashnut.com](https://business.hashnut.com), make sure Sandbox is selected, then open **Payments → Receiving addresses** and add an address you control. One EVM address works on Ethereum, Polygon and BNB Chain test networks; Tron and Solana need their own address. Wait until its status is **Free**.
-2. **Choose what buyers can pay with.** Open **Payments › Checkout**. Enable at least one network that has a receiving address, the currencies (USDT, USDC) and the payment methods. Set the order lifetime under **Settings → Payments** (5–60 minutes).
+1. **Add a Sandbox receiving address.**
+
+   - Sign in at [business.hashnut.com](https://business.hashnut.com) and make sure Sandbox is selected.
+   - Open **Payments → Receiving addresses** and add an address you control.
+   - One EVM address works on Ethereum, Polygon and BNB Chain test networks. Tron and Solana need their own address.
+   - Wait until its status is **Free**.
+2. **Choose what buyers can pay with.** Open **Payments › Checkout** and enable:
+
+   - at least one network that has a receiving address;
+   - the currencies (USDT, USDC);
+   - the payment methods.
+
+   Set the order lifetime under **Settings → Payments** (5–60 minutes).
 3. **Create a secret key.** Under **Developers → API keys**, create a key. Copy the `sk_test_…` value and store it on your server, for example as `HASHNUT_SECRET_KEY`. Never put it in a browser or mobile app.
 4. **Create an order.**
 
@@ -145,7 +160,9 @@ Every account has two environments. Switch between them at the top of the dashbo
 | Secret key | `sk_test_…` | `sk_live_…` |
 | Receiving addresses | Usable right away | Must be verified first |
 
-Receiving addresses, orders, payment links, products, customers, API keys, webhooks, access policies and logs are separate in each environment. Your business profile, team and plan are shared. The API key decides the environment; both use the same base URL.
+- **Separate in each environment:** receiving addresses, orders, payment links, products, customers, API keys, webhooks, access policies and logs.
+- **Shared:** your business profile, team and plan.
+- **API:** the API key decides the environment. Both use the same base URL.
 
 ---
 

@@ -9,17 +9,36 @@ Payments that don't fit an order cleanly — too little, too much, too late, twi
 
 ### In the dashboard
 
-Open **Payments → Unclaimed**. For each payment you can **Match** it to an order, **Accept as paid**, **Mark refunded** after you've sent the money back from your wallet, or **Dismiss** it. Every change is recorded and sent as a `payment.unmatched.updated` webhook.
+Open **Payments → Unclaimed**. For each payment you can:
+
+- **Match** it to an order;
+- **Accept as paid**;
+- **Mark refunded** after you've sent the money back from your wallet;
+- or **Dismiss** it.
+
+Every change is recorded and sent as a `payment.unmatched.updated` webhook.
 
 > Only supported stablecoins on your enabled networks are tracked. Native coins, other tokens and transfers from before you added the address don't appear here.
 
 ### Payments still being sorted
 
-With exact amounts on, a payment that doesn't match can wait a few minutes before it shows up here, until the other orders on the same address finish. Meanwhile the top of this page shows how many and the amounts — for example *“1 payment is still being sorted (25.00 USDC)”* — and the details of the orders it could belong to under **Transactions** show it too. Your balance already includes it.
+With exact amounts on, a payment that doesn't match can wait a few minutes before it shows up here, until the other orders on the same address finish. Meanwhile:
+
+- The top of this page shows how many and the amounts — for example *“1 payment is still being sorted (25.00 USDC)”*.
+- The details of the orders it could belong to under **Transactions** show it too.
+- Your balance already includes it.
 
 ### Unmatched payments
 
-Some transfers can't be applied to an order automatically: an overpayment, a payment after the order closed, a second payment, the wrong currency, or a transfer with no order. They appear under **Payments → Unclaimed**, where you can **Match to order**, **Accept as paid**, **Mark refunded** or **Dismiss**. The API gives read access.
+Some transfers can't be applied to an order automatically:
+
+- an overpayment;
+- a payment after the order closed;
+- a second payment;
+- the wrong currency;
+- a transfer with no order.
+
+They appear under **Payments → Unclaimed**, where you can **Match to order**, **Accept as paid**, **Mark refunded** or **Dismiss**. The API gives read access.
 
 `GET /v1/unmatched_payments`
 
@@ -71,7 +90,9 @@ Unmatched payment:
 
 `amount` is a JSON number; `amount_str` and `amount_units` give the exact value (see [the order object](https://business.hashnut.com/docs/api-orders#order-object)).
 
-`buyer_contact` holds the email and refund address a buyer can leave on the checkout when their order expires short. Only listed stablecoins on supported networks, sent to your receiving addresses, are tracked; native coins and other tokens never appear here.
+`buyer_contact` holds the email and refund address a buyer can leave on the checkout when their order expires short.
+
+Only listed stablecoins on supported networks, sent to your receiving addresses, are tracked. Native coins and other tokens never appear here.
 
 ---
 
@@ -156,7 +177,9 @@ Response · 201:
 }
 ```
 
-Sends `order.refunded` and `order.refund.updated` right away, and `order.refund.updated` again when the status changes. The order keeps `status: paid` and gets `exception: partially_refunded` or `refunded`. List refunds with `GET /v1/orders/{id}/refunds`.
+- Sends `order.refunded` and `order.refund.updated` right away, and `order.refund.updated` again when the status changes.
+- The order keeps `status: paid` and gets `exception: partially_refunded` or `refunded`.
+- List refunds with `GET /v1/orders/{id}/refunds`.
 
 > **Before sending a second refund**, check existing refunds. A `pending` refund may still confirm.
 

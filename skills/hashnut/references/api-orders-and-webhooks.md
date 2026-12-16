@@ -44,7 +44,9 @@ Send an `Idempotency-Key` header on `POST /v1/orders`, `POST /v1/payment_links` 
 
 #### Pagination
 
-List endpoints return `{"object":"list","data":[…],"has_more":…}`, newest first. Pass `limit` (1–100, default 20; values outside are treated as 1 or 100). While `has_more` is `true`, request the next page with `starting_after` set to the last `id` you received, keeping the same filters.
+List endpoints return `{"object":"list","data":[…],"has_more":…}`, newest first. Pass `limit` (1–100, default 20; values outside are treated as 1 or 100).
+
+While `has_more` is `true`, request the next page with `starting_after` set to the last `id` you received. Keep the same filters.
 
 ### Create an order
 
@@ -227,13 +229,18 @@ $order = json_decode(curl_exec($ch), true);
 
 `GET /v1/orders?status=paid&limit=20`
 
-Optional filters: `status` (`open`, `confirming`, `paid`, `expired`, `canceled`), `limit`, `starting_after`. An unknown `status` returns an empty list. Payment-link visits where the buyer never chose how to pay are not listed.
+Optional filters: `status` (`open`, `confirming`, `paid`, `expired`, `canceled`), `limit`, `starting_after`.
+
+- An unknown `status` returns an empty list.
+- Payment-link visits where the buyer never chose how to pay are not listed.
 
 ### Cancel an order
 
 `POST /v1/orders/{id}/cancel`
 
-Cancels an `open` order that has not received any funds, so the buyer can no longer pay it. Returns the order and sends `order.canceled`. If funds have arrived, the order is confirming, or it is already finished, returns `409 cannot_cancel`.
+Cancels an `open` order that has not received any funds, so the buyer can no longer pay it. Returns the order and sends `order.canceled`.
+
+It returns `409 cannot_cancel` if funds have arrived, if the order is confirming, or if it is already finished.
 
 ```bash
 curl -X POST https://api.hashnut.com/lite/v1/orders/ord_9QzK2mVt7LpA/cancel \
@@ -308,7 +315,9 @@ Event payload:
 }
 ```
 
-Each request also has a `HashNut-Event-Id` header with the same event ID. `data.object` is a snapshot taken when the event happened. Every endpoint that's on gets every event, with the same event ID.
+- Each request also has a `HashNut-Event-Id` header with the same event ID.
+- `data.object` is a snapshot taken when the event happened.
+- Every endpoint that's on gets every event, with the same event ID.
 
 ### Verify the signature
 
@@ -395,7 +404,10 @@ curl http://localhost:3000/hashnut/webhook \
 
 - Return any `2xx` within **10 seconds** once you have stored the event. Do slow work afterwards.
 - Redirects are not followed; use the final URL.
-- If the request fails or returns a non-2xx, HashNut retries after **5 s, 30 s, 2 min, 10 min and 30 min**. Every attempt is signed again with the current time, so a retry still passes the five-minute check. After the last retry the delivery is marked failed and you're notified, with the endpoint's URL (turn this on under **Settings → Notifications**).
+- If the request fails or returns a non-2xx, HashNut retries after **5 s, 30 s, 2 min, 10 min and 30 min**.
+
+  - Every attempt is signed again with the current time, so a retry still passes the five-minute check.
+  - After the last retry the delivery is marked failed and you're notified, with the endpoint's URL (turn this on under **Settings → Notifications**).
 - Each endpoint is delivered and retried on its own. One endpoint failing doesn't hold up the others.
 - Fix the cause, then use **Resend** under **Developers → Webhooks → Recent deliveries**.
 
@@ -449,7 +461,10 @@ open ──► confirming ──► paid │ ├──► expired (time ran out)
 | Wrong currency or network | Not counted toward the order. If it's a supported stablecoin on a supported network sent to your address, it appears in Unclaimed. |
 | Buyer says they paid, nothing shows | The checkout has **“Already paid but not detected?”**: the buyer pastes the transaction hash and sees whether it was found and for which order. |
 
-> **Fulfil on `paid` only**, and look at `exception` before shipping. An order can still be paid after it expired: you then get `order.paid` (`exception: paid_late`) after `order.expired`, so don't treat the first event as final. Use the order from `GET /v1/orders/{id}` as the source of truth, not the browser redirect.
+> **Fulfil on `paid` only**, and look at `exception` before shipping.
+> 
+> - An order can still be paid after it expired: you then get `order.paid` (`exception: paid_late`) after `order.expired`. Don't treat the first event as final.
+> - Use the order from `GET /v1/orders/{id}` as the source of truth, not the browser redirect.
 
 ---
 
@@ -506,7 +521,11 @@ Error:
 | 409 | `refund_already_recorded` | That transaction is already recorded as a refund. |
 | 503 | `network_unavailable` | New payments on that network are paused for a moment. Retry later or use another network. |
 
-Error `type` is one of `invalid_request_error`, `authentication_error`, `idempotency_error`, `billing_error`, `api_error`. Retry `5xx` responses with backoff; don't retry `4xx` without changing the request. Send valid JSON: a body that can't be parsed is treated as empty.
+Error `type` is one of `invalid_request_error`, `authentication_error`, `idempotency_error`, `billing_error`, `api_error`.
+
+- Retry `5xx` responses with backoff.
+- Don't retry `4xx` without changing the request.
+- Send valid JSON: a body that can't be parsed is treated as empty.
 
 > **Unexpected server errors (500)** return `{"error": "…"}`, with `error` as a plain string instead of an object. Check the type before reading `error.code`, and retry.
 

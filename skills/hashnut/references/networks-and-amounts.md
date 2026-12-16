@@ -35,7 +35,9 @@ Use the **Network ID** in the API. Amounts in the API are always USD; you never 
 
 ### Notes
 
-- **One EVM address** receives on Ethereum, Polygon and BNB Chain (choose which under **Use on**). Tron and Solana need their own addresses. One address receives both USDT and USDC on its network.
+- **One EVM address** receives on Ethereum, Polygon and BNB Chain (choose which under **Use on**).
+- Tron and Solana need their own addresses.
+- One address receives both USDT and USDC on its network.
 - **Tron accepts USDT only.** Circle no longer issues USDC on Tron.
 - BNB Chain tokens are Binance-Peg USDT/USDC with 18 decimals. Polygon USDT may appear in wallets as **USDT0**; Polygon USDC is native USDC.
 - Sepolia USDT is the Aave test token above; other test tokens named USDT won't count.
@@ -55,7 +57,13 @@ Any wallet or exchange can pay with **QR code / copy address**.
 
 ### How long confirmation takes
 
-An order becomes `paid` after the transfer is final on its network. Typical times after the transfer is sent: a few seconds on Solana, BNB Chain and Polygon, about a minute on Tron, a few minutes on Ethereum. Exchange withdrawals add the exchange's own processing time.
+An order becomes `paid` after the transfer is final on its network. Typical times after the transfer is sent:
+
+- Solana, BNB Chain and Polygon: a few seconds.
+- Tron: about a minute.
+- Ethereum: a few minutes.
+
+Exchange withdrawals add the exchange's own processing time.
 
 ---
 
@@ -79,11 +87,21 @@ Go to **Settings → Payments → Exact-amount payments**. Sandbox and Productio
 
 Ask buyers to send exactly the amount shown. If a payment doesn't match, it appears in [Unclaimed](https://business.hashnut.com/docs/unclaimed) so you can match it to the right order, accept it or refund it. Nothing is lost.
 
-Buyers see it straight away. The checkout of each order the payment could belong to (up to three) shows: *“We received a payment of 25.00 USDC that doesn't match an order exactly. If you sent it, please don't pay again — the merchant will confirm it. If you haven't paid yet, send the exact amount below.”* Buyers who haven't paid can still pay. Only the amount is shown — never other orders, addresses or transaction hashes. The note goes away once the payment is added to an order or you've dealt with it in Unclaimed.
+Buyers see it straight away. The checkout of each order the payment could belong to (up to three) shows:
+
+*“We received a payment of 25.00 USDC that doesn't match an order exactly. If you sent it, please don't pay again — the merchant will confirm it. If you haven't paid yet, send the exact amount below.”*
+
+- Buyers who haven't paid can still pay.
+- Only the amount is shown — never other orders, addresses or transaction hashes.
+- The note goes away once the payment is added to an order or you've dealt with it in Unclaimed.
 
 ### Same wallet, same price
 
-If a wallet has already paid one order at a price, a payment of the plain price from that same wallet isn't added to another order at that price automatically — it could be the same buyer paying twice (for example, after first leaving out the extra digits). It goes to [Unclaimed](https://business.hashnut.com/docs/unclaimed) with both orders listed, and the other order's checkout tells the buyer the merchant is confirming it. Payments from different wallets work as before.
+If a wallet has already paid one order at a price, a payment of the plain price from that same wallet isn't added to another order at that price automatically. It could be the same buyer paying twice (for example, after first leaving out the extra digits).
+
+- It goes to [Unclaimed](https://business.hashnut.com/docs/unclaimed) with both orders listed.
+- The other order's checkout tells the buyer the merchant is confirming it.
+- Payments from different wallets work as before.
 
 Two different buyers who withdraw from the same exchange can share a sending wallet, so their payments may also end up in Unclaimed for you to check.
 

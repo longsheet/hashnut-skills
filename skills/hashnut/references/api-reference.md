@@ -12,7 +12,7 @@ Every endpoint of the HashNut API with examples in curl, Node.js, Python and PHP
 - **Base URL:** `https://api.hashnut.com/lite`. All paths start with `/v1/`.
 - **Authentication:** `Authorization: Bearer sk_test_…` (Sandbox) or `sk_live_…` (Production). The key decides the environment. Keep keys on your server.
 - **Amounts** are in US dollars. Amounts received are also given as exact strings (`_str`) and smallest units (`_units`).
-- **Idempotency:** send `Idempotency-Key` on create calls. A retry with the same key and body returns the original (header `Idempotent-Replayed: true`); the same key with a different body returns 400 `idempotency_key_reused`.
+- **Idempotency:** send `Idempotency-Key` on create calls. A retry with the same key and body returns the original (header `Idempotent-Replayed: true`). The same key with a different body returns 400 `idempotency_key_reused`.
 - **Errors:** `{ "error": { "type", "code", "message" } }` with an HTTP status. An unexpected server error (500) has `error` as a plain string. See [Errors](https://business.hashnut.com/docs/errors).
 - **OpenAPI:** [Download openapi.yaml](https://business.hashnut.com/docs/openapi.yaml) (OpenAPI 3.1) for code generators and API tools.
 
@@ -24,7 +24,9 @@ Set your key in the environment before running the examples: `export HASHNUT_SEC
 
 `POST /v1/orders`
 
-Creates an order for an amount in US dollars. Send the buyer to `url`. Use an `Idempotency-Key` so a retry returns the same order. Optional: `description`, `merchant_order_id`, `metadata`, `redirect_url`, `cancel_url`, `expires_in` (60–3600 seconds), `network`, `asset`, `reserve_address` (take a receiving address now instead of when the buyer picks how to pay).
+Creates an order for an amount in US dollars. Send the buyer to `url`. Use an `Idempotency-Key` so a retry returns the same order.
+
+Optional: `description`, `merchant_order_id`, `metadata`, `redirect_url`, `cancel_url`, `expires_in` (60–3600 seconds), `network`, `asset`, `reserve_address` (take a receiving address now instead of when the buyer picks how to pay).
 
 ```bash
 curl -X POST "https://api.hashnut.com/lite/v1/orders" \
@@ -261,7 +263,11 @@ Returns: An **order** object.
 
 `POST /v1/orders/{id}/refunds`
 
-HashNut never holds your money: send the refund from your own wallet first, then pass its transaction hash and the `amount` you sent (a number, or a string such as `"5.00"` for exact values). HashNut checks the transaction on-chain before recording it. Optional: `to`, `reason`.
+HashNut never holds your money. Send the refund from your own wallet first, then pass its transaction hash and the `amount` you sent (a number, or a string such as `"5.00"` for exact values).
+
+HashNut checks the transaction on-chain before recording it.
+
+Optional: `to`, `reason`.
 
 ```bash
 curl -X POST "https://api.hashnut.com/lite/v1/orders/ord_8b1f0c2a7d9e/refunds" \
@@ -844,7 +850,12 @@ Returns: A list: `{ "object": "list", "data": [...], "has_more": false }`.
 
 `GET /v1/rates/usdt-{currency}`
 
-Same shape as USDT / NGN, for any currency in the list (lowercase code, e.g. `usdt-eur`). `rate` is store currency per 1 USD; when there is no reliable rate it is null and `status` is `unavailable`. A currency HashNut has no rate for answers 404 `unsupported_currency`; one it doesn't support, 404 `currency_not_supported`. Public: no key needed.
+Same shape as USDT / NGN, for any currency in the list (lowercase code, e.g. `usdt-eur`).
+
+- `rate` is store currency per 1 USD. When there is no reliable rate it is null and `status` is `unavailable`.
+- A currency HashNut has no rate for answers 404 `unsupported_currency`.
+- One it doesn't support answers 404 `currency_not_supported`.
+- Public: no key needed.
 
 ```bash
 curl "https://api.hashnut.com/lite/v1/rates/usdt-eur" \
@@ -897,7 +908,12 @@ Returns: A rate object: `rate` (store currency per USDT), `status`, `source` and
 
 ### Verify webhook signatures
 
-Every webhook has a `HashNut-Signature: t=<unix seconds>,v1=<hex>` header. `v1` is the HMAC-SHA256 of `<t>.<raw body>` with your signing secret (`whsec_…`, under **Developers → Webhooks**). Check it against the raw body before parsing, refuse anything older than five minutes, and answer 400 when it doesn't match. There may be more than one `v1` while a secret is being rotated; any match is enough.
+Every webhook has a `HashNut-Signature: t=<unix seconds>,v1=<hex>` header. `v1` is the HMAC-SHA256 of `<t>.<raw body>` with your signing secret (`whsec_…`, under **Developers → Webhooks**).
+
+- Check it against the raw body before parsing.
+- Refuse anything older than five minutes.
+- Answer 400 when it doesn't match.
+- There may be more than one `v1` while a secret is being rotated; any match is enough.
 
 ```javascript
 import { createHmac, timingSafeEqual } from "node:crypto";

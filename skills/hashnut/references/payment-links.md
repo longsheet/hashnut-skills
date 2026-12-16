@@ -100,4 +100,6 @@ Response · 201:
 | `GET /v1/payment_links/{id}` | One link. |
 | `POST /v1/payment_links/{id}` | Update `active`, `networks` and/or `assets`. Send `{"active": false}` to disable. Fields you omit keep their value. |
 
-Orders created from a link have `payment_link` set to the link ID. Errors: `invalid_items`, `invalid_network`, `invalid_asset`, `asset_not_on_network`, `invalid_redirect_url`, `invalid_cancel_url`, `link_not_found`.
+Orders created from a link have `payment_link` set to the link ID.
+
+Errors: `invalid_items`, `invalid_network`, `invalid_asset`, `asset_not_on_network`, `invalid_redirect_url`, `invalid_cancel_url`, `link_not_found`.

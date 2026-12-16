@@ -33,8 +33,16 @@ The US dollar price of each Production order that's paid, in the month it was pa
 1. **Payments keep going.** You can go 20% over your plan without anything changing.
 2. **Then it depends on your setting** (Billing › If you go over):
 
-   - **Move me up** (paid plans): we charge 0.5% of the volume above your plan, never more than the price difference to the next plan. When the charge reaches that, we move you to the next plan for the rest of the month instead. We use your balance first, then your card. If neither can pay, it works like *Pause payments* until you pay the invoice.
-   - **Pause payments** (and the Free plan): at 120% of your plan, new Production payments pause until the next month or until you upgrade. Payments already in progress still complete. Sandbox keeps working.
+   - **Move me up** (paid plans):
+
+     - We charge 0.5% of the volume above your plan, never more than the price difference to the next plan.
+     - When the charge reaches that, we move you to the next plan for the rest of the month instead.
+     - We use your balance first, then your card. If neither can pay, it works like *Pause payments* until you pay the invoice.
+   - **Pause payments** (and the Free plan):
+
+     - At 120% of your plan, new Production payments pause until the next month or until you upgrade.
+     - Payments already in progress still complete.
+     - Sandbox keeps working.
 3. **On the largest plan** ($500,000), volume above it is charged at 0.056% at the end of the month.
 
 ### Usage alerts
@@ -49,15 +57,23 @@ We email the account owner at **50%**, **75%** and **100%** of your monthly volu
 
 ### Paying
 
-Pay by card, or with USDT or USDC. Cards renew automatically. If a renewal payment fails, we try again on days 1, 3 and 5 and email you each time; your plan keeps working for 7 days. If you pay a renewal invoice early, your plan and this month's volume stay as they are until the renewal date.
+Pay by card, or with USDT or USDC. Cards renew automatically.
 
-You can also keep a balance in USDT or USDC, which we use before your card. If a top-up is refunded or lost in a card dispute, we take it off your balance. If it was already spent, Billing shows what you owe, and your next top-up pays that first.
+- If a renewal payment fails, we try again on days 1, 3 and 5 and email you each time. Your plan keeps working for 7 days.
+- If you pay a renewal invoice early, your plan and this month's volume stay as they are until the renewal date.
+
+You can also keep a balance in USDT or USDC, which we use before your card.
+
+- If a top-up is refunded or lost in a card dispute, we take it off your balance.
+- If it was already spent, Billing shows what you owe, and your next top-up pays that first.
 
 On the card page you can see and pay the price in your own currency where Stripe supports it. Renewals are charged in US dollars; your bank converts.
 
 ### Invoices and refunds
 
-Every payment has an invoice under Billing › Payment and invoices, with your billing details on it. Invoice numbers look like `HN-K7F3QA-0003`: a code that stays the same for your account, then the invoice count. To ask for a refund, use Billing › Request a refund and we'll get back to you.
+- Every payment has an invoice under Billing › Payment and invoices, with your billing details on it.
+- Invoice numbers look like `HN-K7F3QA-0003`: a code that stays the same for your account, then the invoice count.
+- To ask for a refund, use Billing › Request a refund and we'll get back to you.
 
 If an invoice gets paid twice (for example by card and with crypto), we keep the first payment for the invoice, add the second to your balance and email you. Ask us if you'd rather have it refunded.
 
