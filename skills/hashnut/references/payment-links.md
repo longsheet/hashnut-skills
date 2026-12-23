@@ -17,6 +17,19 @@ A payment link is a hosted checkout page you can share anywhere. One link can be
 
 > Opening a link does not create a payment in **Transactions**. An order from a link is created, and `order.created` is sent, once the buyer chooses how to pay.
 
+### Custom fields
+
+Ask buyers for details you need to fulfill the order, like a player ID, a username or your store's order number. Buyers fill them in on the first screen of the checkout, before they choose how to pay.
+
+- **Set up:** in the link editor, open **Payment page › Options** and turn on **Custom fields**. Add up to 3 fields. Each has a label (up to 40 characters), a type (**Text**, **Numbers only** or **Email**) and is required or optional.
+- **What buyers can enter:** Text up to 100 characters. Numbers only is 1–32 digits and keeps leading zeros (`0012` stays `0012`). Email must be a valid address.
+- **Locked once the buyer chooses how to pay.** Until then buyers can change their answers. To change them later, the buyer contacts you.
+- **One set of answers per order,** even when the link has several products.
+- **Where you see them:** the payment's details in **Transactions** (**Provided by customer**), the **Customer details** column of CSV exports (**Transactions › Export** and the payments report), **Payment received** emails and Telegram messages, and `custom_fields` on the [API order](https://business.hashnut.com/docs/api-orders#order-object) and in webhooks. They are not shown on receipts or added to your redirect URL.
+- **Editing the link later** doesn't change existing orders. Each order keeps the fields it was created with.
+
+> Answers are typed by the buyer and not verified. Check them against your own records before you deliver. Labels that ask for passwords, codes, wallet keys or ID documents are not allowed.
+
 ### Manage links with the API
 
 `POST /v1/payment_links`

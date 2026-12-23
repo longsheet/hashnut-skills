@@ -170,6 +170,7 @@ Order · paid:
   "cancel_url": null,
   "payment_link": null,
   "metadata": { "customer_id": "c_381" },
+  "custom_fields": [],
   "created": 1796529600,
   "expires_at": 1796531400,
   "paid_at": 1796530012,
@@ -198,6 +199,7 @@ Order · paid:
 | `url` | Hosted checkout for this order. Send the buyer here. |
 | `redirect_url`, `cancel_url` | What you sent when creating the order, or `null`. |
 | `payment_link` | ID of the payment link that created the order, or `null`. |
+| `custom_fields` | Answers the buyer entered on a payment link's checkout ([custom fields](https://business.hashnut.com/docs/payment-links#custom-fields)): `key`, `label`, `type` (`text`, `numeric` or `email`) and `value` (`null` if left empty). Entered by the buyer and not verified. An empty array for orders without custom fields, including API orders. |
 | `created`, `expires_at`, `paid_at` | Unix timestamps in seconds. `paid_at` is `null` until paid. |
 
 Orders can have more fields than listed here. Ignore the ones you don't use.
