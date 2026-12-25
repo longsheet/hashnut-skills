@@ -26,6 +26,7 @@ Ask buyers for details you need to fulfill the order, like a player ID, a userna
 - **Locked once the buyer chooses how to pay.** Until then buyers can change their answers. To change them later, the buyer contacts you.
 - **One set of answers per order,** even when the link has several products.
 - **Where you see them:** the payment's details in **Transactions** (**Provided by customer**), the **Customer details** column of CSV exports (**Transactions › Export** and the payments report), **Payment received** emails and Telegram messages, and `custom_fields` on the [API order](https://business.hashnut.com/docs/api-orders#order-object) and in webhooks. They are not shown on receipts or added to your redirect URL.
+- **Telegram masks email answers.** An Email answer shows as `a***@example.com` in Telegram messages, because everyone in the chat can read them. The dashboard, CSV exports, emails, the API and webhooks show the full address.
 - **Editing the link later** doesn't change existing orders. Each order keeps the fields it was created with.
 
 > Answers are typed by the buyer and not verified. Check them against your own records before you deliver. Labels that ask for passwords, codes, wallet keys or ID documents are not allowed.

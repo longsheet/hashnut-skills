@@ -70,11 +70,11 @@ Exchange withdrawals add the exchange's own processing time.
 ## Exact amounts
 URL: https://business.hashnut.com/docs/exact-amounts
 
-When many buyers pay by QR code or by copying the address at the same time, HashNut can ask each one to send a slightly different amount, so every payment lands on the right order.
+When buyers who pay by QR code or by copying the address share a receiving address, HashNut asks each one to send a slightly different amount, so every payment lands on the right order.
 
 ### How it works
 
-- The checkout shows an exact amount with a few extra digits, for example **25.0037 USDT** instead of 25.00. Buyers copy it and send it in one transfer.
+- When a buyer shares a receiving address with other buyers (with one address per network, that's every buyer who pays by QR code), the checkout shows an exact amount with a few extra digits, for example **25.0037 USDT** instead of 25.00. Buyers copy it and send it in one transfer.
 - The extra digits are at most a few cents, are added on top of your price and go to your wallet with the payment.
 - Wallet payments (the buyer connects a wallet on the checkout) always use the order amount. Exact amounts only apply when a buyer pays by QR code or copies the address.
 - Your price, receipts and order totals keep the original amount.
@@ -95,14 +95,14 @@ Buyers see it straight away. The checkout of each order the payment could belong
 - Only the amount is shown — never other orders, addresses or transaction hashes.
 - The note goes away once the payment is added to an order or you've dealt with it in Unclaimed.
 
-### Same wallet, same price
+### Missed digits or a different amount
 
-If a wallet has already paid one order at a price, a payment of the plain price from that same wallet isn't added to another order at that price automatically. It could be the same buyer paying twice (for example, after first leaving out the extra digits).
+If a buyer leaves off the extra digits (sends 25.00 for a 25.0037 order) or sends another amount, the payment goes to [Unclaimed](https://business.hashnut.com/docs/unclaimed) as **Needs your confirmation**.
 
-- It goes to [Unclaimed](https://business.hashnut.com/docs/unclaimed) with both orders listed.
-- The other order's checkout tells the buyer the merchant is confirming it.
-- Payments from different wallets work as before.
+- We suggest the order it belongs to: the one whose buyer entered this transaction on the checkout, otherwise the unpaid order closest in amount. Click **Match to** that order and confirm.
+- When two unpaid orders are equally close, both are listed and you pick one.
+- Less than 0.01 off counts as paid. If more is missing (for example an exchange took a fee), you can still mark the order as paid.
 
-Two different buyers who withdraw from the same exchange can share a sending wallet, so their payments may also end up in Unclaimed for you to check.
+**To avoid it,** add more receiving addresses. When a buyer gets an address of their own, they pay the plain price with no extra digits.
 
 > **For developers.** When exact amounts are on for your account, API orders include a few extra fields and there's one more webhook event. Sign in to the dashboard and they're listed on this page and in [API orders](https://business.hashnut.com/docs/api-orders).

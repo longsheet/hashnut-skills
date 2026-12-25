@@ -675,7 +675,7 @@ One-time levels and levels with their own expiration work as usual.
 ## n8n nodes
 URL: https://business.hashnut.com/docs/n8n
 
-**n8n-nodes-hashnut** (v${__HN_APPS__.n8n}) adds two nodes to n8n: **HashNut Trigger** starts a workflow when a payment arrives, and **HashNut** creates orders and payment links.
+**n8n-nodes-hashnut** (v0.1.0) adds two nodes to n8n: **HashNut Trigger** starts a workflow when a payment arrives, and **HashNut** creates orders and payment links.
 
 ### Requirements
 
